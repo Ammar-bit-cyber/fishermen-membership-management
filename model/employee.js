@@ -1,0 +1,35 @@
+import mongoose, { Schema } from "mongoose";
+
+const EmployeeSchema = new Schema({
+  nameOfMember: { type: String, required: true },
+  identityCardNo: { type: String },
+  newIdentityCardNo: { type: String },
+  oldNIC1: { type: String },
+  cnic1: { type: String },
+  nomineeName: { type: String },
+  nomineeRelationship: { type: String },
+  address: { type: String },
+  completeAddress: { type: String },
+  areaCode: { type: String },
+  areaWise: { type: String },
+  membership: { type: String },
+  memberType: { type: String },
+  dateOfMembership: { type: Date },
+  dateOfRenewal: { type: Date },
+  boatNo: { type: String },
+  receiptNo: { type: String },
+  amount: { type: Number },
+  shares: { type: String },
+  noOfShares: { type: Number },
+  shareCertificateNo: { type: String },
+  distinctiveNo: { type: String },
+  totalShares: { type: Number },
+  bonusShares: { type: String },
+  bonusSharesCertificateNo: { type: String },
+  bonusSharesDistinctiveNo: { type: String },
+  remarks: { type: String },
+  imageurl: { type: String },
+  status: { type: String, default: "alive", enum: ["alive", "dead"] },
+}, { timestamps: true });
+
+export default mongoose.models.Employee || mongoose.model("Employee", EmployeeSchema);

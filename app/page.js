@@ -1,4 +1,5 @@
 import Link from "next/link";
+import OceanExperience from "./components/ocean/OceanExperience";
 
 export default function Home() {
   const fields = [
@@ -16,7 +17,11 @@ export default function Home() {
   ];
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f8fafc] text-[#10254b]">
+    <main className="relative min-h-screen overflow-hidden text-[#10254b]">
+
+      <OceanExperience />
+
+      <div id="dashboard-content" className="relative z-10">
 
       {/* HEADER */}
       <header className="relative h-[190px] overflow-hidden border-b border-blue-100 bg-gradient-to-r from-[#e7f3ff] via-white to-[#dceefe]">
@@ -286,6 +291,8 @@ export default function Home() {
         </div>
 
       </footer>
+
+      </div>
 
     </main>
   );

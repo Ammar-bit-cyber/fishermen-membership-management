@@ -73,14 +73,11 @@ export default function EmployeeList() {
       try {
         const res = await fetch('/api/employees');
         const data = await res.json();
+        if (!res.ok || !data.success || !Array.isArray(data.employees)) {
+          throw new Error(data.error || 'Failed to load members');
+        }
         setEmployees(data.employees);
         setLoading(false);
-
-     
-
-// console.log("API RESPONSE:", data);
-// console.log("IS ARRAY:", Array.isArray(data));
-
       } catch (err) {
   console.error('Error fetching employees:', err);
   setError('Failed to fetch members. Please try again later.');
@@ -129,16 +126,6 @@ export default function EmployeeList() {
         </div>
 
         <div className="mb-8 max-w-md mx-auto">
-          {
-            search?   <button
-            className="items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50 hover:shadow-md"
-              onClick={() => {
-                window.print();
-              }}
-            >
-              Download Profile
-            </button> : null
-          }
           <input
             type="text"
             placeholder="Search by name, membership, CNIC, boat..."

@@ -7,7 +7,6 @@ import { useParams, useRouter } from 'next/navigation';
 export default function EmployeeDetail() {
   const params = useParams();
   const router = useRouter();
-  const { getEmployeeById } = useEmployees();
   const [employee, setEmployee] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -15,20 +14,20 @@ export default function EmployeeDetail() {
   useEffect(() => {
     const fetchEmployee = async () => {
       try {
-        const emp = await getEmployeeById(params.id);
-        if (emp) {
-          setEmployee(emp);
-        } else {
-          setError('Employee not found');
+        const res = await fetch(`/api/employees/${params.id}`);
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Employee not found');
         }
+        setEmployee(data.employee);
       } catch (err) {
         setError(err.message);
       } finally {
         setLoading(false);
       }
     };
-    fetchEmployee();
-  }, [params.id, getEmployeeById]);
+    if (params.id) fetchEmployee();
+  }, [params.id]);
 
 
 
@@ -71,6 +70,11 @@ export default function EmployeeDetail() {
   if (!employee) return null;
 
   const fullName = employee.nameOfMember;
+  const imageSrc = employee.imageurl
+    ? (employee.imageurl.startsWith('http') || employee.imageurl.startsWith('/')
+        ? employee.imageurl
+        : `/${employee.imageurl}`)
+    : null;
   const memberType = employee.memberType || 'N/A';
   const memberTypeColor = memberType === 'bonafied'
     ? 'bg-green-100 text-green-800'
@@ -129,10 +133,10 @@ export default function EmployeeDetail() {
                 </p>
               </div>
 
-              {employee.imageurl ? (
+              {imageSrc ? (
                 <div className="shrink-0 overflow-hidden rounded-xl border-2 border-slate-200 bg-slate-100">
                   <img
-                    src={employee.imageurl}
+                    src={imageSrc}
                     alt={fullName || 'Member'}
                     className="h-24 w-24 object-cover"
                     onError={(e) => { e.target.style.display = 'none'; }}

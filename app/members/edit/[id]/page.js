@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { uploadEmployeeImage } from '@/app/Newmember/action';
-import { useEmployees } from '@/contexts/EmployeeContext';
 
 export default function EditMember() {
     const params = useParams();
@@ -18,20 +17,18 @@ export default function EditMember() {
     useEffect(() => {
         const fetchEmployee = async () => {
             try {
-                const emp = await getEmployeeById(params.id);
-                if (emp) {
-                    setEmployee(emp);
-                } else {
-                    setEmployee(null);
-                }
+                const res = await fetch(`/api/employees/${params.id}`);
+                const data = await res.json();
+                setEmployee(res.ok && data.success ? data.employee : null);
             } catch (err) {
                 console.error('Fetch error:', err);
+                setEmployee(null);
             } finally {
                 setLoading(false);
             }
         };
-        fetchEmployee();
-    }, [params.id, getEmployeeById]);
+        if (params.id) fetchEmployee();
+    }, [params.id]);
 
     const handleChange = (e) => {
         const { name, value, type } = e.target;
@@ -40,7 +37,6 @@ export default function EditMember() {
             ...prev,
             [name]: val
         }));
-        updateEmployee(params.id, { [name]: val });
     };
 
     const handleUpload = async (e) => {
@@ -56,7 +52,6 @@ export default function EditMember() {
                 ...prev,
                 imageurl: uploadedUrl
             }));
-            updateEmployee(params.id, { imageurl: uploadedUrl });
             alert("Image uploaded successfully!");
         } catch (err) {
             console.error("Upload failed:", err);
@@ -79,7 +74,6 @@ export default function EditMember() {
             });
             const data = await res.json();
             if (data.success) {
-                updateEmployee(params.id, data.employee);
                 setEmployee(data.employee);
                 setSuccess('Member updated successfully.');
                 setTimeout(() => router.push('/members'), 1500);
@@ -113,6 +107,12 @@ export default function EditMember() {
             </div>
         );
     }
+
+    const imageSrc = employee.imageurl
+        ? (employee.imageurl.startsWith('http') || employee.imageurl.startsWith('/')
+            ? employee.imageurl
+            : `/${employee.imageurl}`)
+        : null;
 
     return (
         <div className="min-h-screen bg-slate-50/50 p-6 md:p-8 font-sans text-slate-700">
@@ -236,10 +236,10 @@ export default function EditMember() {
                                     accept="image/png,image/jpeg,image/webp"
                                     className="block w-full cursor-pointer rounded-lg border border-slate-300 bg-white/70 px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded-full file:border-0 file:bg-teal-500 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-teal-600 dark:bg-slate-900/60 dark:text-slate-200"
                                 />
-                                {employee?.imageurl && (
+                                {imageSrc && (
                                     <div className="mt-3">
                                         <img
-                                            src={employee.imageurl}
+                                            src={imageSrc}
                                             alt="Member"
                                             className="h-24 w-24 rounded-lg object-cover"
                                         />

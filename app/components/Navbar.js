@@ -21,7 +21,7 @@ export default function Navbar() {
       {/* Logo / Brand */}
       <div className="mb-10 flex items-center gap-3 px-2 py-3">
         <span className="text-3xl">🎣</span>
-        <span className="text-xl font-bold">Fishermen's Membership</span>
+        <span className="text-xl font-bold">Fishermen&rsquo;s Membership</span>
       </div>
 
       <div className="mt-4 space-y-1">
@@ -55,17 +55,6 @@ export default function Navbar() {
         })}
 
       </div>
-
-      <Link href="/logout" className="absolute bottom-8 left-3 right-3">
-        <div
-          className="
-            cursor-pointer rounded-xl px-4 py-3 text-[15px] font-medium text-blue-100
-            transition-all duration-200 hover:translate-x-1 hover:bg-[#0B4B87] hover:text-white
-          "
-        >
-          Logout
-        </div>
-      </Link>
 
     </div>
   );

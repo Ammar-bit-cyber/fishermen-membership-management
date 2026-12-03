@@ -56,7 +56,7 @@ export async function DELETE(req, { params }) {
   try {
     await connectDB();
     const { id } = await params;
-    const data = await req.json();
+    const data = await req.json().catch(() => ({}));
 
     if (data?.imageOnly) {
       const employee = await Employee.findById(id);

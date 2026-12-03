@@ -27,10 +27,10 @@ export default function About() {
         <div className="space-y-12">
           <section className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm sm:p-12">
             <h2 className="text-3xl font-bold text-[#102d5b] mb-6">
-              Fishermen's Membership Management System
+              Fishermen&rsquo;s Membership Management System
             </h2>
             <p className="text-lg leading-8 text-[#162d52] mb-6">
-              The Fishermen's Membership Management System is a comprehensive
+              The Fishermen&rsquo;s Membership Management System is a comprehensive
               digital solution designed to streamline the registration, tracking,
               and management of fishermen members and their share holdings.
             </p>
@@ -115,7 +115,7 @@ export default function About() {
 
       <footer className="bg-[#082c58] px-5 py-4 text-sm text-white sm:px-8">
         <div className="mx-auto flex max-w-[1500px] flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <span>Fishermen's Membership Management System</span>
+          <span>Fishermen&rsquo;s Membership Management System</span>
           <span>© 2025 All Rights Reserved</span>
         </div>
       </footer>
